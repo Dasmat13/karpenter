@@ -381,7 +381,7 @@ func (r Results) Record(ctx context.Context, recorder events.Recorder, cluster *
 }
 
 func isVirtualBufferPod(p *corev1.Pod) bool {
-	return p.Annotations[autoscalingv1beta1.FakePodAnnotationKey] == autoscalingv1beta1.FakePodAnnotationValue
+	return p != nil && p.Annotations[autoscalingv1beta1.FakePodAnnotationKey] == autoscalingv1beta1.FakePodAnnotationValue
 }
 
 func (r Results) ReservedOfferingErrors() map[*corev1.Pod]error {
